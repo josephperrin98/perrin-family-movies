@@ -5,6 +5,10 @@ on:
     # The 1st of each month at 12:17 UTC, for the
     # month that just ended. Off the hour because scheduled runs queue up there.
     - cron: '17 12 1 * *'
+    # Fallback on the 2nd: GitHub may delay or drop scheduled runs (the
+    # 1 December 2026 run never started). If the 1st worked, this run finds the month
+    # already recorded and stops before calling Claude or sending anything.
+    - cron: '17 12 2 * *'
   workflow_dispatch:
     inputs:
       month:
